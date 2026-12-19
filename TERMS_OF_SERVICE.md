@@ -3,13 +3,17 @@
 **Effective Date:** December 18, 2026  
 **Last Updated:** December 18, 2026
 
-By adding **Phoenix AI Bot** ("Phoenix", "the Bot") to a Discord server, starting or joining a captioning session, or using any of its commands or interactive buttons, you agree to these Terms of Service ("Terms") and our [Privacy Policy](PRIVACY_POLICY.md). If you do not agree, do not use the Bot.
+By adding **Phoenix AI Bot** ("Phoenix", "the Bot") to a Discord server, mentioning `@Phoenix`, replying to Phoenix, starting or joining a voice caption session, or using any `/phoenix` command or interactive button, you agree to these Terms of Service ("Terms") and our [Privacy Policy](PRIVACY_POLICY.md). If you do not agree, do not use the Bot.
 
 ---
 
 ## 1. Description of Service
 
-Phoenix provides live, opt-in English speech-to-text captions for regular Discord voice channels, displayed in a rolling caption panel inside that voice channel's text chat. Phoenix also offers optional, separately opted-in local storage for `/speech recap` and `/speech search`.
+Phoenix is a Discord assistant offering:
+
+- **AI Chat & Context (`/phoenix ask`, `@Phoenix` mentions, and replies to Phoenix):** Conversational answers and assistance in Discord channels using channel context, voice rosters, and opted-in captions.
+- **Opt-In Live Voice Captions (`/phoenix voice`):** Live English speech-to-text captions for regular Discord voice channels, displayed in a rolling caption panel inside that voice channel's text chat, with automatic profanity filtering enabled by default.
+- **Opt-In Recaps & Search (`/phoenix recap`, `/phoenix clear`):** Optional local storage of opted-in voice captions for catch-up recaps, full-text search, and AI summaries.
 
 ## 2. Eligibility & Discord Compliance
 
@@ -18,30 +22,31 @@ Phoenix provides live, opt-in English speech-to-text captions for regular Discor
 
 ## 3. Consent, Visibility & User Responsibilities
 
-- **Opt-In Per Microphone:** Phoenix only transcribes audio from users who explicitly opt in via `/speech start publish:True`, `/speech join publish:True`, or the **Share my captions** button.
+- **Opt-In Per Microphone:** Phoenix only transcribes audio from users who explicitly opt in via `/phoenix voice action:start publish:True`, `/phoenix voice action:join publish:True`, or the **Share my captions** button.
 - **Public Voice-Chat Visibility:** Shared captions are posted inside the voice channel's text chat and are visible to **everyone** with Discord permission to view that channel—including server members who have not opted in or are not currently in the voice call.
 - **Background & Nearby Voices:** Opted-in microphones may pick up nearby voices or ambient audio. You are responsible for muting or stopping captions if unintended voices are present.
 - **Legal Consent Compliance:** You are solely responsible for informing other participants in a voice channel that live captioning is active and for complying with all applicable local, state, national, and international laws regarding audio processing and consent.
-- **Opt-In Storage:** Saving captions for `/speech recap` and `/speech search` is **off by default** and requires separate opt-in (`remember:True` or **Toggle saving**).
+- **Separate Opt-In Storage:** Saving captions for `/phoenix recap` is **off by default** and requires separate opt-in (`remember:True` or **Toggle saving**).
 
 ## 4. Acceptable Use
 
 You agree not to:
 
-- Use Phoenix to harass, dox, impersonate, or unlawfully record or transcribe individuals without required consent.
-- Attempt to abuse, overload, reverse-engineer, bypass rate limits, or disrupt the Bot or its hosting infrastructure.
+- Use Phoenix to harass, dox, impersonate, spam, or unlawfully record or transcribe individuals without required consent.
+- Attempt to prompt-inject, abuse, overload, reverse-engineer, bypass rate limits or profanity filters, or disrupt the Bot or its hosting infrastructure.
 - Use Phoenix for any unlawful purpose or in violation of Discord's policies.
 
-Server moderators (`Manage Server` or `Moderate Members`) and session hosts may remove speakers (`/speech kick`), end sessions (`/speech stop`), or delete stored server/channel captions (`/speech forget`) at any time.
+Server moderators (`Manage Server` or `Moderate Members`) and session hosts may remove speakers (`/phoenix voice action:kick`), end voice sessions (`/phoenix voice action:stop`), switch the server AI provider (`/phoenix model`), or delete stored server/channel captions (`/phoenix clear`) at any time.
 
-## 5. Accuracy & Best-Effort Clearing
+## 5. Accuracy, AI Limitations & Best-Effort Clearing
 
-- **Automated Transcription:** Captions are generated automatically by offline speech-recognition models and may contain errors, omissions, or misheard words. Do not rely on Phoenix for medical, legal, emergency, or safety-critical communications.
-- **Best-Effort Panel Clearing:** Phoenix attempts to clear the live caption panel when a session ends normally, times out due to inactivity or max duration, or disconnects. However, Discord API errors, permission changes, or unexpected outages may leave the last panel message visible until removed by a server moderator. Discord and other users who viewed the chat may independently retain displayed text.
+- **Automated Speech & AI Output:** Both speech captions and AI replies are generated automatically and may contain errors, omissions, or hallucinations. Do not rely on Phoenix for medical, legal, financial, emergency, or safety-critical decisions.
+- **Profanity Filter:** Phoenix applies an automated profanity filter to live and saved captions by default on a best-effort basis; no automated filter is 100% exhaustive.
+- **Best-Effort Panel Clearing:** Phoenix attempts to clear the live caption panel when a voice session ends normally, times out due to inactivity or max duration, or disconnects. However, Discord API errors, permission changes, or outages may leave the last panel message visible until removed by a server moderator.
 
 ## 6. Availability, Limits & Termination
 
-- Phoenix is provided free of charge on a best-effort basis. We may enforce concurrent server limits, speaker limits, cooldowns, idle timeouts, or maximum session durations to keep the service stable.
+- Phoenix is provided free of charge on a best-effort basis. We may enforce concurrent server limits, speaker limits, daily AI quotas, cooldowns, idle timeouts, or maximum session durations to keep the service stable.
 - We reserve the right to modify, suspend, or discontinue Phoenix (or restrict access for any user or server that violates these Terms) at any time without prior notice.
 
 ## 7. Disclaimer of Warranties & Limitation of Liability
