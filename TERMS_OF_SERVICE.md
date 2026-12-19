@@ -1,7 +1,7 @@
 # Terms of Service — Phoenix AI Bot
 
 **Effective Date:** December 18, 2026  
-**Last Updated:** December 18, 2026
+**Last Updated:** December 19, 2026
 
 By adding **Phoenix AI Bot** ("Phoenix", "the Bot") to a Discord server, mentioning `@Phoenix`, replying to Phoenix, starting or joining a voice caption session, or using any `/phoenix` command or interactive button, you agree to these Terms of Service ("Terms") and our [Privacy Policy](PRIVACY_POLICY.md). If you do not agree, do not use the Bot.
 
@@ -12,7 +12,10 @@ By adding **Phoenix AI Bot** ("Phoenix", "the Bot") to a Discord server, mention
 Phoenix is a Discord assistant offering:
 
 - **AI Chat & Context (`/phoenix ask`, `@Phoenix` mentions, and replies to Phoenix):** Conversational answers and assistance in Discord channels using channel context, voice rosters, and opted-in captions.
-- **Opt-In Live Voice Captions (`/phoenix voice`):** Live English speech-to-text captions for regular Discord voice channels, displayed in a rolling caption panel inside that voice channel's text chat, with automatic profanity filtering enabled by default.
+- **Opt-In Live Voice Captions (`/phoenix join`):** Live English speech-to-text captions for regular Discord voice channels, displayed in a rolling caption panel inside that voice channel's text chat, with automatic profanity filtering enabled by default. Captions are never on by default.
+- **Voice AI & Chat Text-to-Speech:** Spoken answers in the call when an opted-in speaker says "Hey Phoenix", and spoken readouts of messages posted in the voice channel's chat, generated with Google's Gemini Live API.
+- **Optional Cloned Voice (`/phoenix setupvoice`):** A voice profile, created only with your recorded consent, used to read your own chat messages.
+- **Quotes & Games (`/phoenix quote`, `/phoenix play`):** Server quote collections, trivia with a leaderboard, and AI courtroom.
 - **Opt-In Recaps & Search (`/phoenix recap`, `/phoenix clear`):** Optional local storage of opted-in voice captions for catch-up recaps, full-text search, and AI summaries.
 
 ## 2. Eligibility & Discord Compliance
@@ -22,11 +25,13 @@ Phoenix is a Discord assistant offering:
 
 ## 3. Consent, Visibility & User Responsibilities
 
-- **Opt-In Per Microphone:** Phoenix only transcribes audio from users who explicitly opt in via `/phoenix voice action:start publish:True`, `/phoenix voice action:join publish:True`, or the **Share my captions** button.
+- **Opt-In Per Microphone, Never On by Default:** Phoenix only transcribes audio from users who opt in themselves via `/phoenix join`, the **Share my captions** button, or **My Captions: ON** in `/phoenix settings`. No one can opt in another person, and you may not configure, modify, or use Phoenix to caption anyone who has not opted in.
 - **Public Voice-Chat Visibility:** Shared captions are posted inside the voice channel's text chat and are visible to **everyone** with Discord permission to view that channel—including server members who have not opted in or are not currently in the voice call.
 - **Background & Nearby Voices:** Opted-in microphones may pick up nearby voices or ambient audio. You are responsible for muting or stopping captions if unintended voices are present.
 - **Legal Consent Compliance:** You are solely responsible for informing other participants in a voice channel that live captioning is active and for complying with all applicable local, state, national, and international laws regarding audio processing and consent.
-- **Separate Opt-In Storage:** Saving captions for `/phoenix recap` is **off by default** and requires separate opt-in (`remember:True` or **Toggle saving**).
+- **Chat Readouts:** While chat TTS is on, messages you post in a voice channel's chat are sent to Google and read aloud to the call with your display name. Don't post there what you don't want read aloud.
+- **Separate Opt-In Storage:** Saving captions for `/phoenix recap` is **off by default** and requires separate opt-in (`remember:True`, the panel's saving toggle, or **Save Captions: ON** in `/phoenix settings`).
+- **Cloned Voices:** You may only create a voice profile of your own voice. Cloning or attempting to clone someone else's voice is prohibited.
 
 ## 4. Acceptable Use
 
@@ -36,7 +41,7 @@ You agree not to:
 - Attempt to prompt-inject, abuse, overload, reverse-engineer, bypass rate limits or profanity filters, or disrupt the Bot or its hosting infrastructure.
 - Use Phoenix for any unlawful purpose or in violation of Discord's policies.
 
-Server moderators (`Manage Server` or `Moderate Members`) and session hosts may remove speakers (`/phoenix voice action:kick`), end voice sessions (`/phoenix voice action:stop`), switch the server AI provider (`/phoenix model`), or delete stored server/channel captions (`/phoenix clear`) at any time.
+Server moderators (`Manage Server` or `Moderate Members`) and session hosts may remove speakers (`/phoenix leave user:`), end voice sessions (`/phoenix leave all:True`), turn chat TTS on or off (`/tts`), or delete stored server/channel captions (`/phoenix clear`) at any time. Only the bot operator can change the AI provider (`/phoenix model`).
 
 ## 5. Accuracy, AI Limitations & Best-Effort Clearing
 

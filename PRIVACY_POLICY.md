@@ -1,63 +1,73 @@
 # Privacy Policy — Phoenix AI Bot
 
 **Effective Date:** December 18, 2026  
-**Last Updated:** December 18, 2026
+**Last Updated:** December 19, 2026
 
-This Privacy Policy explains how **Phoenix AI Bot** ("Phoenix", "the Bot") handles voice audio, captions, chat prompts, and Discord metadata. Phoenix is designed around **explicit opt-in consent, local offline speech recognition, and minimal data retention**.
+This Privacy Policy explains how **Phoenix AI Bot** ("Phoenix", "the Bot") handles voice audio, captions, chat messages, prompts, voice profiles, and Discord metadata. Phoenix is designed around **explicit opt-in consent, local speech recognition, and minimal data retention**.
 
 ---
 
-## 1. Voice Audio Processing (No Recordings, No Cloud Speech APIs)
+## 1. Voice Audio Processing (Opt-In Only, No Recordings)
 
-- **Opt-In Only:** Phoenix never subscribes to or transcribes a user's microphone unless that user explicitly opts in via `/phoenix voice action:start publish:True`, `/phoenix voice action:join publish:True`, or the **Share my captions** button.
-- **100% Local Offline Speech Recognition:** Audio streams from opted-in speakers are decoded and transcribed **locally on the Bot's host server** using offline open-source speech models (NVIDIA Parakeet TDT, Faster-Whisper, or Vosk). **Raw voice audio is never sent to third-party cloud speech APIs.**
-- **No Audio Recording:** Audio packets are processed transiently in memory in short chunks and immediately discarded after transcription. Phoenix **never writes audio recordings to disk**.
-- **Instant Opt-Out:** Clicking **Stop sharing**, running `/phoenix voice action:leave`, leaving the voice channel, or being removed via `/phoenix voice action:kick` immediately terminates your audio subscription, discards queued audio, and removes your section from the live panel.
+- **Captions Are Never On by Default:** Phoenix never subscribes to, listens to, or transcribes a user's microphone unless **that user** explicitly opts in, either by running `/phoenix join` themselves, pressing **Share my captions** on the caption panel, or turning **My Captions: ON** in `/phoenix settings`. Phoenix can sit in a call with other people without transcribing them. Nobody else (not a host, moderator, server owner, or the bot operator) can opt you in, and your opt-in does not carry over to later calls.
+- **Local Speech Recognition:** Audio from opted-in speakers is decoded and transcribed **locally on the Bot's host server** using offline open-source speech models (NVIDIA Parakeet, Faster-Whisper, or Vosk). **Raw microphone audio is never sent to third-party cloud speech or AI services.**
+- **No Audio Recording:** Audio is processed transiently in memory in short chunks and discarded after transcription. Phoenix **never writes call audio to disk**.
+- **Instant Opt-Out:** Pressing **Stop sharing**, turning **My Captions: OFF**, running `/phoenix leave`, leaving the voice channel, or being removed by the host or a moderator (`/phoenix leave user:`) immediately ends your audio subscription, discards queued audio, and removes your section from the live panel.
 
 ## 2. Live Captions & Profanity Filtering (Default: No Persistent Storage)
 
-- When you opt into live captions (`publish:True` or **Share my captions**), your recent phrases (up to the latest 4 phrases per speaker) are filtered for profanity by default, held temporarily in memory, and displayed in a single editable Discord embed in that voice channel's text chat.
-- **By default, nothing is saved to disk.** When a session ends, is stopped, or times out, in-memory caption buffers are cleared and the panel message is edited to remove caption text on a best-effort basis.
-- Anyone with Discord permission to view the voice channel's text chat can read live captions while displayed, and Discord handles message delivery under [Discord's Privacy Policy](https://discord.com/privacy).
+- When you opt in, your recent phrases (up to the latest 4 per speaker) are filtered (severe slurs are replaced with `[removed]` and lighter profanity is hidden behind Discord spoilers), held temporarily in memory, and displayed in a single editable Discord message in that voice channel's text chat.
+- **By default, nothing is saved to disk.** When a session ends, is stopped, or times out, in-memory caption buffers are cleared and the panel is edited to remove caption text on a best-effort basis.
+- Anyone with Discord permission to view the voice channel's text chat can read live captions while displayed, including people who are not in the call. Discord handles message delivery under [Discord's Privacy Policy](https://discord.com/privacy).
 
-## 3. Optional Opt-In Memory & Recaps (Default: OFF)
+## 3. Voice AI ("Hey Phoenix") & Chat Text-to-Speech
 
-- **Separate Explicit Consent:** Live captioning alone does **not** store your speech. Your filtered caption lines are stored only if you separately opt in using `remember:True` or by clicking **Toggle saving** (indicated by a `SAVING` label next to your name on the panel).
-- **What Is Stored (Only When Opted In):** Discord server (guild) ID, voice channel ID, user ID, display name/username at the time of speech, the filtered transcribed text phrase, and timestamps (creation and expiration).
-- **Where & How It Is Stored:** Stored locally in an isolated SQLite database on the Bot's host server (`/var/lib/phoenix-bot`), scoped strictly by server and channel.
-- **Access Controls:** `/phoenix recap` strictly verifies that the requesting user has Discord `View Channel` permission for each channel before displaying or searching any saved lines from that channel.
-- **Automatic Expiration:** Stored lines are automatically and permanently deleted after a short retention window (**default: 14 days**, configurable between 1 and 90 days).
-- **Instant Deletion:**
-  - Any user can immediately delete all of their own saved lines in a server using `/phoenix clear scope:my_memory`.
-  - Server moderators (`Manage Server` or `Moderate Members`) can immediately delete all saved lines for a channel (`scope:channel_memory`) or the entire server (`scope:server_memory`).
+- **Voice AI:** When Voice AI is enabled for a call, the **text** of an opted-in speaker's caption is sent to Google's Gemini Live API only after the wake phrase "Hey Phoenix" (and during a short follow-up window after Phoenix answers). The request may include limited call context: the speaker's display name, recent captions from opted-in speakers, the call roster, and recent voice-chat messages. Audio is not sent; Gemini returns synthesized speech that Phoenix plays in the call.
+- **Voice AI Tools:** During a Voice AI turn, Gemini may ask Phoenix for information about the current call (for example who is muted, recent voice-chat messages, server quotes, the trivia leaderboard, or TTS status). The results are sent to Gemini to form the spoken answer.
+- **Chat Text-to-Speech:** While chat TTS is on for a call (it starts on by default when configured, and the host or a moderator can turn it off with `/tts disable` or the panel button), ordinary text messages posted in that voice channel's chat, by anyone, including people not in the call, are sent to Google's Gemini Live API to be read aloud with the author's display name. Bot, webhook, and system messages are ignored. Up to 8 recent chat messages are kept in memory as Voice AI context for the session.
+- Google processes these requests under its own terms and [privacy policy](https://policies.google.com/privacy).
 
-## 4. AI Chat, Mentions & Summaries (`/phoenix ask`, `@Phoenix`, `/phoenix recap ai:True`)
+## 4. Optional Cloned Voice (`/phoenix setupvoice`, Default: OFF)
 
-- **Triggered Explicitly:** Phoenix only invokes AI text generation when a user explicitly runs `/phoenix ask`, runs `/phoenix recap ai:True`, mentions `@Phoenix`, or replies directly to one of Phoenix's messages. Normal unmentioned chat is ignored.
-- **Context Sent to AI:** When `context:True` (default) or on `@Phoenix` mentions/replies, Phoenix may include the user's prompt, up to 3 recent turns of in-memory AI chat history for that channel (resettable anytime via `/phoenix clear scope:chat`), basic server/channel metadata, live voice rosters for channels the user can view, opted-in saved/live voice captions for channels the user can view, and (only if Message Content is enabled by the operator) up to 10 recent text messages in that channel.
-- **Where AI Requests Are Processed:** AI text prompts are routed over an encrypted tunnel to the operator's self-hosted AI bridge (which may use local models such as Qwen/Ollama or the operator's configured AI provider subscriptions) or a configured hosted AI API fallback.
-- **Transient Chat Memory:** Multi-turn channel chat history is kept **only in memory** (capped at 3 turns per channel, LRU-bounded, cleared on `/phoenix clear`, bot restart, or server removal) and is never written to disk.
+- **Separate Explicit Consent:** A voice profile is created only if you run `/phoenix setupvoice` yourself, record a reference sample, and read a consent statement that is checked before the profile is created. Phoenix records only your own stream during setup.
+- **What Is Stored:** With the default local provider, the operator's desktop stores a numeric speaker embedding (not a recording) keyed to your Discord user ID. If the operator has enabled Google voice replication instead, your recordings are sent to Google to create a voice profile that Google stores, and Phoenix stores the mapping between your Discord ID and that Google voice ID. Raw recordings are not written to disk by Phoenix.
+- **Use:** Your cloned voice is used only to read your own chat messages, and only if you turn it on in `/phoenix settings` or choose **Your own voice** in the voice picker.
+- **Deletion:** Request deletion of your voice profile through the contact link in Section 10.
 
-## 5. Operational Metadata & Logs
+## 5. Optional Saved Captions & Recaps (Default: OFF)
 
-- **Safe Diagnostic Logs:** System logs record only operational events (startup status, server count, interaction acknowledgement timing, numeric speech/AI latency in milliseconds, and Discord error codes). **Phoenix does not log voice audio, transcript text, or user prompts.**
+- **Separate Explicit Consent:** Live captioning alone does **not** store your speech. Your filtered caption lines are stored only if you separately opt in with `/phoenix join remember:True`, the panel's saving toggle, or **Save Captions: ON** in `/phoenix settings`.
+- **What Is Stored (Only When Opted In):** Discord server ID, voice channel ID, user ID, display name at the time of speech, the filtered caption text, and timestamps.
+- **Where & How:** In a local SQLite database on the Bot's host server (`/var/lib/phoenix-bot`), scoped by server and channel.
+- **Access Controls:** `/phoenix recap` and `/phoenix ask` only use saved lines from channels the requesting user has Discord permission to view.
+- **Automatic Expiration:** Saved lines are permanently deleted after the retention window (**default: 14 days**, configurable between 1 and 90 days).
+- **Instant Deletion:** Any user can delete their own saved lines in a server with `/phoenix clear scope:my_memory`. Server moderators (`Manage Server` or `Moderate Members`) can delete a channel's or the whole server's saved lines (`scope:channel_memory` / `scope:server_memory`).
 
-## 6. Data Sharing & Monetization
+## 6. Other Stored Data
 
-- We **do not sell, rent, or trade** any user data.
-- We **do not** share voice audio, captions, or prompts with advertisers or data brokers.
-- Data is processed solely to provide the Bot's Discord features, except where disclosure is required by applicable law.
+- **Quotes:** `/phoenix quote save` stores the quote text, the quoted user, and who saved it for that server until deleted with `/phoenix quote delete`. If no text is given, Phoenix uses the latest caption from the current call, which only exists if that speaker opted into captions.
+- **Trivia:** Trivia scores are stored per server for the leaderboard.
+- **Preferences:** Your settings (such as your chosen reading voice and cloned-voice toggle) are stored keyed to your Discord user ID.
 
-## 7. Security
+## 7. AI Chat, Mentions & Summaries (`/phoenix ask`, `@Phoenix`, `/phoenix recap ai:True`, `/phoenix play`)
 
-We apply standard technical safeguards on the Bot host, including isolated service user permissions, read-only system confinement (`ProtectSystem=strict`), restricted database directory permissions (`0700`), encrypted SSH tunneling for the AI bridge, and Discord end-to-end voice encryption (DAVE). Please avoid speaking or typing sensitive secrets (passwords, financial details, or personal identification numbers) in Discord channels where Phoenix is active.
+- **Triggered Explicitly:** Phoenix only generates AI text when a user runs `/phoenix ask`, `/phoenix recap ai:True`, or `/phoenix play`, mentions `@Phoenix`, or replies to one of Phoenix's messages. Unmentioned chat is not sent to the AI assistant (see Section 3 for chat TTS).
+- **Context Sent to AI:** With `context:True` (default) or on mentions and replies, Phoenix may include your prompt, a few recent turns of in-memory AI chat history for that channel (resettable with `/phoenix clear scope:chat`), basic server and channel metadata, voice rosters and opted-in live or saved captions for channels you can view, and recent text messages in that channel.
+- **Where AI Requests Are Processed:** On the operator's self-hosted AI bridge (local models or AI provider subscriptions configured by the operator) or a configured hosted AI API.
+- **Transient Chat Memory:** Channel AI chat history is kept **only in memory** and is cleared on `/phoenix clear`, bot restart, or server removal.
 
-## 8. Children's Privacy
+## 8. Operational Logs, Sharing & Security
 
-Phoenix is not intended for children under the minimum age required to use Discord (13, or higher where required by local law). If you believe a child under the applicable age has stored data via Phoenix, please contact us to have it removed promptly.
+- **Logs:** System logs record operational events only (startup status, server count, timings, and error codes). **Phoenix does not log voice audio, caption text, or prompts.**
+- **No Selling:** We **do not sell, rent, or trade** user data, and do not share it with advertisers or data brokers. Data is sent to the AI and speech providers described above only to provide the Bot's features, or where required by law.
+- **Security:** We use isolated service accounts, restricted file permissions, encrypted tunnels for the AI bridge, and Discord's end-to-end voice encryption (DAVE). Please avoid speaking or typing secrets (passwords, financial details, or ID numbers) where Phoenix is active.
 
-## 9. Your Rights & Contact
+## 9. Children's Privacy
 
-You can stop voice transcription at any time (**Stop sharing** / `/phoenix voice action:leave`), reset channel AI chat history (`/phoenix clear scope:chat`), and delete saved captions immediately (`/phoenix clear scope:my_memory`). For additional privacy questions or data-deletion requests, please open an issue at:
+Phoenix is not intended for children under the minimum age required to use Discord (13, or higher where required by local law). If you believe a child's data has been stored via Phoenix, contact us to have it removed.
+
+## 10. Your Rights & Contact
+
+You can stop transcription at any time (**Stop sharing** / `/phoenix leave`), reset AI chat history (`/phoenix clear scope:chat`), and delete saved captions (`/phoenix clear scope:my_memory`). For other questions or deletion requests, including voice profiles, quotes, and preferences, open an issue at:
 
 https://github.com/tipst3r/PhoenixAI-Agreements/issues
