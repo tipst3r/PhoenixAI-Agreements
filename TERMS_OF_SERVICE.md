@@ -1,7 +1,7 @@
 # Terms of Service — Phoenix AI Bot
 
 **Effective Date:** December 18, 2026  
-**Last Updated:** December 19, 2026
+**Last Updated:** December 20, 2026
 
 By adding **Phoenix AI Bot** ("Phoenix", "the Bot") to a Discord server, mentioning `@Phoenix`, replying to Phoenix, starting or joining a voice caption session, or using any `/phoenix` command or interactive button, you agree to these Terms of Service ("Terms") and our [Privacy Policy](PRIVACY_POLICY.md). If you do not agree, do not use the Bot.
 
@@ -15,8 +15,9 @@ Phoenix is a Discord assistant offering:
 - **Opt-In Live Voice Captions (`/phoenix join`):** Live English speech-to-text captions for regular Discord voice channels, displayed in a rolling caption panel inside that voice channel's text chat, with automatic profanity filtering enabled by default. Captions are never on by default.
 - **Voice AI & Chat Text-to-Speech:** Spoken answers in the call when an opted-in speaker says "Hey Phoenix", and spoken readouts of messages posted in the voice channel's chat, generated with Google's Gemini Live API.
 - **Optional Cloned Voice (`/phoenix setupvoice`):** A voice profile, created only with your recorded consent, used to read your own chat messages.
-- **Quotes & Games (`/phoenix quote`, `/phoenix play`):** Server quote collections, trivia with a leaderboard, and AI courtroom.
-- **Opt-In Recaps & Search (`/phoenix recap`, `/phoenix clear`):** Optional local storage of opted-in voice captions for catch-up recaps, full-text search, and AI summaries.
+- **Quotes, Reminders & Games (`/quote`, `/remind`, `/play`):** Server quote collections, personal reminders, text and voice trivia with a leaderboard, Werewolf, AI-judged Debate (in-memory transcripts only), and AI courtroom.
+- **Opt-In Recaps, Catch-Up & Live Translation (`/recap`, `/catchup`, `/translate`, `/clear`, `/forgetme`):** Optional local storage of opted-in voice captions for recaps and search, plus live catch-up summaries and private live translation of opted-in captions using Google Gemini.
+- **Opt-In Join Greetings & Weekly Wrap (`/greet`, `/setup`):** Optional voice join greetings (requiring both server and individual opt-in) and optional weekly server count summaries.
 
 ## 2. Eligibility & Discord Compliance
 
