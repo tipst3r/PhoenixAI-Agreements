@@ -1,7 +1,7 @@
 # Privacy Policy — Phoenix AI Bot
 
 **Effective Date:** December 18, 2026  
-**Last Updated:** December 20, 2026
+**Last Updated:** December 21, 2026
 
 This Privacy Policy explains how **Phoenix AI Bot** ("Phoenix", "the Bot") handles voice audio, captions, chat messages, prompts, voice profiles, and Discord metadata. Phoenix is designed around **explicit opt-in consent, local speech recognition, and minimal data retention**.
 
@@ -22,7 +22,7 @@ This Privacy Policy explains how **Phoenix AI Bot** ("Phoenix", "the Bot") handl
 
 ## 3. Voice AI ("Hey Phoenix") & Chat Text-to-Speech
 
-- **Voice AI:** When Voice AI is enabled for a call, the **text** of an opted-in speaker's caption is sent to Google's Gemini Live API only after the wake phrase "Hey Phoenix" (and during a short follow-up window after Phoenix answers). The request may include limited call context: the speaker's display name, recent captions from opted-in speakers, the call roster, and recent voice-chat messages. Audio is not sent; Gemini returns synthesized speech that Phoenix plays in the call.
+- **Voice AI:** When Voice AI is enabled for a call, the **text** of an opted-in speaker's caption is sent to Google's Gemini Live API when addressing Phoenix, during follow-ups or in conversation mode. For spontaneous replies without a wake phrase, the server or call must enable a participation mode and you must opt in for that call with `/participation participate:True`. This lets Phoenix send selected shared caption text to Gemini. Use `/participation participate:False` to turn off spontaneous replies to your captions. The request may include limited call context: the speaker's display name, recent captions from opted-in speakers, the call roster, and recent voice-chat messages. Audio is not sent; Gemini returns synthesized speech that Phoenix plays in the call.
 - **Voice AI Tools:** During a Voice AI turn, Gemini may ask Phoenix for information about the current call (for example who is muted, recent voice-chat messages, server quotes, the trivia leaderboard, or TTS status). The results are sent to Gemini to form the spoken answer.
 - **Chat Text-to-Speech:** While chat TTS is on for a call (it starts on by default when configured, and the host or a moderator can turn it off with `/tts disable` or the panel button), ordinary text messages posted in that voice channel's chat, by anyone, including people not in the call, are sent to Google's Gemini Live API to be read aloud with the author's display name. Bot, webhook, and system messages are ignored. Up to 8 recent chat messages are kept in memory as Voice AI context for the session.
 - Google processes these requests under its own terms and [privacy policy](https://policies.google.com/privacy).
@@ -45,6 +45,8 @@ This Privacy Policy explains how **Phoenix AI Bot** ("Phoenix", "the Bot") handl
 
 ## 6. Other Stored Data
 
+- **Saved notes** — When you use `/remember`, Phoenix stores your note, Discord user ID, server ID and visibility in the bot database until deletion. Personal notes can be sent to the configured chat provider described in Section 7 for your private `/ask` replies in that server. Set `context:False` to omit notes. Administrators can mark notes shared. Anyone in the server can view shared notes and Phoenix may send them to chat providers or Gemini for public replies and Voice AI. Use `/memory` to review notes, `/forget` to remove an individual note or `/forgetme` to erase the notes you saved across servers. Deleting a note does not retract previous messages or requests.
+- **Personality and participation** — Server defaults are stored by server ID until changed or deleted. Your spontaneous reply opt-in lasts only for the current sharing session.
 - **Quotes:** `/quote save` stores the quote text, the quoted user, and who saved it for that server until deleted with `/quote delete` or `/forgetme`. If no text is given, Phoenix uses the latest caption from the current call, which only exists if that speaker opted into captions (and is disabled when captions are `hidden`).
 - **Trivia & Call Counts:** Trivia scores and basic call statistics (counts and durations, never transcripts) are stored per server for leaderboards and optional weekly wraps.
 - **Reminders:** `/remind` stores your reminder text, target channel, and due time until delivered, cancelled, or deleted via `/forgetme`.
